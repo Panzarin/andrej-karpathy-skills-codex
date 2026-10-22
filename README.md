@@ -1,101 +1,70 @@
-# Andrej Karpathy Skills For Codex
+# Karpathy DEV e INFRA
 
-This repository packages Karpathy-inspired coding guidelines as a Codex skill and a Codex plugin. It is designed for Codex CLI and the Codex app, with one canonical skill source under `.agents/skills/`.
+Dois perfis de trabalho baseados nas quatro diretivas originais: pensar antes de agir, simplicidade, mudanças cirúrgicas e execução orientada a objetivos verificáveis.
 
-This Codex-first port is based on the original repository [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills).
+| Perfil | Skill | Aplicação |
+| --- | --- | --- |
+| DEV | `karpathy-guidelines` | Implementação, revisão, depuração e refatoração de software. |
+| INFRA | `karpathy-infra` | Infraestrutura, troubleshooting, serviços, IaC, deploys e configurações. |
 
-The guidelines target four common failure modes in coding agents:
-- hidden assumptions
-- overengineering
-- broad, unnecessary edits
-- weak or missing verification criteria
+O perfil DEV preserva as quatro seções da skill de origem; acrescenta delimitação de escopo e um modelo de projeto. INFRA adapta os mesmos quatro princípios às evidências, à intervenção e à verificação operacional.
 
-## What This Repo Contains
+## Como usar nesta instalação local
 
-- Repo-scoped skill at `.agents/skills/karpathy-guidelines/`
-- Codex plugin manifest at `.codex-plugin/plugin.json`
-- Repo marketplace at `.agents/plugins/marketplace.json`
-- Worked examples in `EXAMPLES.md`
+As duas skills podem ser instaladas como skills pessoais. `GLOBAL-AGENTS.md` contém a base persistente e a seleção de perfil, destinada à integração em `$CODEX_HOME/AGENTS.md` (normalmente `~/.codex/AGENTS.md`), preservando qualquer conteúdo existente.
 
-The skill name is `karpathy-guidelines`, so you can invoke it directly with `$karpathy-guidelines`.
+O instalador local não baixa nem executa código de terceiros. Confira primeiro `python3 scripts/install_local.py --dry-run` e então execute `python3 scripts/install_local.py`. Ele copia as duas skills para `$CODEX_HOME/skills`, acrescenta um bloco identificado ao `AGENTS.md` global e preserva o conteúdo anterior com backup quando necessário. Uma skill existente com conteúdo diferente causa interrupção para revisão, em vez de sobrescrita.
 
-## The Four Principles
+Depois de instaladas, estarão disponíveis no próximo turno. Se não aparecerem, reinicie o Codex e confira o seletor de skills. Para testar a invocação explicitamente:
 
-### 1. Think Before Coding
+- `Use $karpathy-guidelines para revisar este código.`
+- `Use $karpathy-infra para investigar esta falha de serviço.`
 
-Don't assume. Surface ambiguity, tradeoffs, and confusion before implementation.
+Instalar somente as skills permite seleção automática pela tarefa; a base persistente garante que os quatro princípios também constem das instruções de trabalho técnico mesmo quando uma skill não for selecionada. Isso é orientação de comportamento, não garantia de execução perfeita.
 
-### 2. Simplicity First
+## Novos projetos locais
 
-Prefer the minimum code that solves the actual request. Avoid speculative abstractions.
+Com a base global integrada, peça:
 
-### 3. Surgical Changes
+> Prepare o projeto [DEV] App XPTO.
 
-Touch only what the task requires. Avoid drive-by refactors and unrelated cleanup.
+ou:
 
-### 4. Goal-Driven Execution
+> Prepare o projeto [INFRA] Ambiente XPTU.
 
-Turn vague tasks into concrete, verifiable success criteria and loop until verified.
+A convenção desta instalação é preparar a pasta em `~/Documentos/Codex/Projetos/` quando você não indicar outro caminho. A preparação cria apenas a pasta e seu `AGENTS.md`; não cria uma aplicação, infraestrutura, repositório remoto ou item na interface do aplicativo. Para trabalhar nele, adicione ou abra essa pasta como projeto no Codex.
 
-## Use As A Repo-Scoped Skill
+O nome serve para comunicar sua escolha ao agente durante a preparação. Renomear um projeto não reescreve suas instruções automaticamente.
 
-Codex automatically scans `.agents/skills` from the current working directory up to the repo root.
+## Projetos existentes, como o LBR
 
-1. Clone this repository.
-2. Open Codex at the repository root.
-3. Open the skill picker with `/skills` or type `$`.
-4. Invoke `$karpathy-guidelines` explicitly, or let Codex match it implicitly from the task.
+Peça: “Integre o perfil INFRA às instruções existentes deste projeto”.
 
-This is the simplest way to use the guidelines while working inside this repository.
+Leia e preserve o `AGENTS.md` existente. Regras de autorização, segurança, rollback, documentação e fonte de verdade do projeto devem ser mantidas. Este pacote não modifica o LBR por si só.
 
-## Install As A Local Codex Plugin
+## Projetos do ChatGPT
 
-This repository also acts as its own plugin root. The local marketplace entry already lives at `.agents/plugins/marketplace.json`.
+Abra o modelo correspondente, substitua `{{PROJECT_NAME}}` e cole seu conteúdo no campo de instruções do projeto:
 
-To test it in Codex:
+- [Modelo DEV](.agents/skills/karpathy-guidelines/assets/project-instructions.md)
+- [Modelo INFRA](.agents/skills/karpathy-infra/assets/project-instructions.md)
 
-1. Open Codex with this repository as the active repo.
-2. Restart Codex so it reloads the repo marketplace.
-3. Open the plugin directory.
-4. Select the repo marketplace named `Andrej Karpathy Local Plugins`.
-5. Install `andrej-karpathy-skills`.
+Esses modelos são autossuficientes e funcionam sem uma skill instalada. Adicione as regras particulares do ambiente. Configurar o Codex local não configura automaticamente sua conta no ChatGPT, outro computador ou ambientes remotos. Um link para este repositório não equivale à instalação.
 
-After installation, the packaged skill should be available in Codex App alongside any repo-scoped discovery.
+## Instalação como plugin
 
-## Verify The Port
+O manifesto de compatibilidade `.codex-plugin/plugin.json` declara as duas skills em `./.agents/skills/`. O marketplace local em `.agents/plugins/marketplace.json` aponta para a raiz do pacote. Instalar como plugin disponibiliza as skills, mas a integração da base global e a configuração de projetos do ChatGPT continuam sendo etapas separadas.
 
-Static checks you can run locally:
+Evite instalar também uma segunda cópia das mesmas skills como plugin se já estiverem instaladas como skills pessoais.
 
-```bash
-python3 - <<'PY'
-import json
-from pathlib import Path
+## Fontes e manutenção
 
-for path in [
-    Path(".codex-plugin/plugin.json"),
-    Path(".agents/plugins/marketplace.json"),
-]:
-    json.loads(path.read_text())
-    print(f"ok: {path}")
-PY
-```
+- Origem das diretrizes: [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills).
+- Adaptação inicial para Codex: [nguyenphutrong/andrej-karpathy-skills-codex](https://github.com/nguyenphutrong/andrej-karpathy-skills-codex).
+- [Skills no Codex](https://learn.chatgpt.com/docs/build-skills).
+- [Instruções persistentes](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
+- [Projetos no ChatGPT](https://learn.chatgpt.com/docs/projects).
 
-```bash
-ruby -e 'require "yaml"; YAML.load_file(".agents/skills/karpathy-guidelines/agents/openai.yaml"); puts "ok: .agents/skills/karpathy-guidelines/agents/openai.yaml"'
-```
+Preserve atribuição e histórico. Valide cada skill com o `quick_validate.py` do `skill-creator`, confira o YAML de interface e verifique o comportamento em uso real. Uma validação sintática não comprova comportamento operacional.
 
-Interactive smoke checks:
-
-1. Confirm `$karpathy-guidelines` appears in `/skills` when Codex opens this repo.
-2. Confirm the plugin appears in the repo marketplace and installs successfully.
-3. Confirm the skill metadata shown in Codex App matches the plugin and skill descriptions.
-
-## References
-
-- [Codex skills docs](https://developers.openai.com/codex/skills.md)
-- [Codex plugin build docs](https://developers.openai.com/codex/plugins/build.md)
-- [Examples](./EXAMPLES.md)
-
-## License
-
-MIT
+Licença declarada pelo pacote de origem: MIT.

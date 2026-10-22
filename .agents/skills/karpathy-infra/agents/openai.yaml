@@ -1,0 +1,7 @@
+interface:
+  display_name: "Karpathy INFRA"
+  short_description: "Diagnóstico por evidências e mudanças mínimas em infra."
+  default_prompt: "Use $karpathy-infra para diagnosticar este ambiente e propor uma intervenção mínima, com validação e reversão."
+
+policy:
+  allow_implicit_invocation: true

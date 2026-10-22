@@ -1,7 +1,7 @@
 {
   "name": "andrej-karpathy-skills",
-  "version": "2.0.0",
-  "description": "Karpathy-inspired coding guidelines for Codex. Use them to surface assumptions, avoid overengineering, make surgical changes, and define verifiable success criteria.",
+  "version": "2.1.0",
+  "description": "Dois perfis baseados nas quatro diretrizes de Karpathy: desenvolvimento de software e infraestrutura, troubleshooting e configurações.",
   "author": {
     "name": "nguyenphutrong",
     "url": "https://github.com/nguyenphutrong"
@@ -14,13 +14,15 @@
     "best-practices",
     "coding",
     "karpathy",
-    "codex"
+    "codex",
+    "infraestrutura",
+    "troubleshooting"
   ],
   "skills": "./.agents/skills/",
   "interface": {
-    "displayName": "Andrej Karpathy Skills",
-    "shortDescription": "Karpathy-inspired coding guidelines for Codex.",
-    "longDescription": "A Codex-first plugin that packages Karpathy-inspired guidelines for surfacing assumptions, preferring simpler solutions, keeping edits surgical, and working against concrete verification criteria.",
+    "displayName": "Karpathy DEV e INFRA",
+    "shortDescription": "Quatro princípios para desenvolvimento e infraestrutura.",
+    "longDescription": "Perfis DEV e INFRA com premissas explícitas, soluções simples, mudanças cirúrgicas e resultados verificáveis, acompanhados de modelos de instruções por projeto.",
     "developerName": "nguyenphutrong",
     "category": "Productivity",
     "capabilities": [
@@ -29,8 +31,10 @@
     ],
     "websiteURL": "https://github.com/Panzarin/andrej-karpathy-skills-codex",
     "defaultPrompt": [
-      "Use Karpathy Guidelines while reviewing this change for hidden assumptions and unnecessary complexity.",
-      "Apply Karpathy Guidelines before implementing this task and give me a short verification plan."
+      "Use Karpathy DEV para implementar esta mudança com escopo mínimo e verificação.",
+      "Use Karpathy INFRA para diagnosticar este ambiente e propor uma intervenção mínima.",
+      "Prepare as instruções do projeto [DEV] App XPTO.",
+      "Prepare as instruções do projeto [INFRA] Ambiente XPTU."
     ],
     "brandColor": "#10A37F"
   }

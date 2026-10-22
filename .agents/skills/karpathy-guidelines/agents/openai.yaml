@@ -1,5 +1,5 @@
 interface:
-  display_name: "Karpathy Guidelines"
+  display_name: "Karpathy DEV"
   short_description: "Keep code simple, changes surgical, and outcomes verified."
   default_prompt: "Use $karpathy-guidelines to surface assumptions, keep changes simple and surgical, and define concrete verification steps."
   brand_color: "#10A37F"
