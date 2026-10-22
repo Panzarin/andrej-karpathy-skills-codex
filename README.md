@@ -68,3 +68,63 @@ Evite instalar também uma segunda cópia das mesmas skills como plugin se já e
 Preserve atribuição e histórico. Valide cada skill com o `quick_validate.py` do `skill-creator`, confira o YAML de interface e verifique o comportamento em uso real. Uma validação sintática não comprova comportamento operacional.
 
 Licença declarada pelo pacote de origem: MIT.
+
+## Passo a passo: onde pedir um novo projeto
+
+1. No computador onde este pacote está instalado, abra um chat do Codex. Pode ser um chat sem projeto, como o usado para preparar este pacote.
+2. Peça: “Prepare o projeto [DEV] App XPTO” ou “Prepare o projeto [INFRA] Ambiente XPTU”.
+3. Se quiser outro local, inclua o caminho: “Prepare o projeto [INFRA] Ambiente XPTU na pasta /caminho/do/projeto”.
+4. Confira o caminho informado pelo agente e o arquivo AGENTS.md gerado.
+5. Adicione ou abra essa pasta como projeto no aplicativo e inicie o trabalho dentro dela. A preparação da pasta não registra automaticamente um projeto na interface.
+6. Para um projeto existente, abra um chat desse projeto e peça a integração do perfil às instruções existentes. No LBR, preserve suas regras de autorização, rollback e segurança.
+
+A solicitação pode ser feita em qualquer chat local com acesso à pasta de destino e às skills instaladas. O ambiente ainda pode exigir aprovação para escrever fora do workspace. Em outro computador sem instalação, o nome do perfil sozinho não disponibiliza seu conteúdo.
+
+## Passo a passo: instalar em outro computador com Codex
+
+Pré-requisitos: Codex instalado, Git e Python 3 disponíveis, e autenticação do GitHub com acesso a este repositório privado. Use um terminal local. Os comandos abaixo funcionam com um clone autenticado por HTTPS; conclua a autenticação do GitHub pelo fluxo normal do seu computador, sem colar tokens no chat.
+
+1. Clone o pacote em uma pasta de sua escolha:
+
+```sh
+git clone https://github.com/Panzarin/andrej-karpathy-skills-codex.git
+cd andrej-karpathy-skills-codex
+```
+
+2. Confira o que será instalado:
+
+```sh
+python3 scripts/install_local.py --dry-run
+```
+
+3. Instale as duas skills e a base global:
+
+```sh
+python3 scripts/install_local.py
+```
+
+No Windows, se o comando disponível for o launcher do Python, use `py -3` no lugar de `python3`. O instalador utiliza CODEX_HOME quando definido; caso contrário, usa a pasta .codex do usuário. Não depende de bibliotecas Python adicionais.
+
+4. Inicie um novo turno no Codex. Se as skills não aparecerem, reinicie o aplicativo.
+5. Confirme no seletor de skills que estão disponíveis Karpathy DEV e Karpathy INFRA. Teste pedindo “Use $karpathy-guidelines para revisar este código” ou “Use $karpathy-infra para organizar o diagnóstico deste serviço”.
+6. Confira a pasta padrão indicada nas instruções globais. A convenção `~/Documentos/Codex/Projetos/` foi escolhida para o computador original. Em outro sistema, informe o destino no pedido ou ajuste essa convenção às suas pastas.
+
+Como alternativa ao terminal, baixe o ZIP do repositório privado pelo GitHub autenticado, extraia-o, abra a pasta no Codex e peça: “Leia o README, revise o instalador e instale os perfis DEV e INFRA neste computador, preservando minhas instruções existentes”. O agente poderá solicitar a aprovação exigida pelo ambiente.
+
+O instalador não copia credenciais, permissões, arquivos dos projetos nem configurações específicas do LBR. As skills e as instruções globais são locais a cada instalação; entrar com a mesma conta não substitui esta instalação.
+
+## Passo a passo: usar no ChatGPT sem Codex local
+
+1. Crie ou abra um projeto do ChatGPT.
+2. Escolha um dos modelos vinculados na seção “Projetos do ChatGPT”.
+3. Substitua {{PROJECT_NAME}} pelo nome do projeto.
+4. Cole o texto nas instruções do projeto e acrescente as particularidades daquele ambiente.
+5. Inicie um chat dentro desse projeto.
+
+Esse fluxo aplica as instruções ao contexto do projeto do ChatGPT; não instala skills locais nem concede acesso ao computador. Para outro agente GPT que não seja Codex, use os modelos como instruções no mecanismo suportado por esse agente. A compatibilidade com AGENTS.md e skills precisa ser conferida no produto utilizado.
+
+## Atualizações e conflitos
+
+Para obter uma nova versão do pacote, rode `git pull --ff-only` na pasta do clone e revise as mudanças antes de instalar. O instalador atual é conservador: repetir a mesma versão não duplica as instruções, mas uma skill ou bloco global com conteúdo diferente interrompe a instalação. Nesse caso, peça ao agente uma atualização com comparação, preservação das personalizações e backup; não exclua suas instruções para contornar o conflito.
+
+Uma validação da instalação confirma presença e conteúdo dos arquivos. Avalie o comportamento nas primeiras tarefas reais; os perfis orientam o agente e não garantem ausência de erros.
